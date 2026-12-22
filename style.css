@@ -117,7 +117,7 @@
     --tracking-tight: -0.02em;
     --tracking-snug: -0.01em;
     --section-space: clamp(21px, 2.1vw, 27px);
-    --fade: 280ms ease;
+    --fade: 350ms ease;
     --draw: 280ms cubic-bezier(0.25, 0.8, 0.35, 1);
     --feedback: 160ms ease-out;
 }
@@ -1457,7 +1457,7 @@ h3 {
 
 @media (prefers-reduced-motion: reduce) {
     :root {
-        --fade: 230ms ease;
+        --fade: 300ms ease;
         --draw: 220ms ease-out;
         --feedback: 140ms ease-out;
     }
