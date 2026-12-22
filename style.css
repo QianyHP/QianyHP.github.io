@@ -73,11 +73,11 @@
     --bg-surface: #F5F4F0;
     --bg-sidebar: #ECECE8;
     --bg-callout: #E8E7E2;
-    --text-primary: #1C1917;
+    --text-primary: #302D2A;
     --text-body: #3F3F46;
     --text-secondary: #52525B;
     --text-muted: #676770;
-    --text-heading: #27272A;
+    --text-heading: #39373A;
     --link: #2C5282;
     --link-hover: #B45309;
     --accent: #1E3A5F;
@@ -86,6 +86,7 @@
     --border: #DDD8CF;
     --border-light: #E8E4DC;
     --header-bg: rgba(245, 244, 240, 0.82);
+    --nav-glass: rgba(245, 244, 240, 0.68);
     --header-border: rgba(221, 216, 207, 0.85);
     --shadow-sm: rgba(24, 24, 27, 0.05);
     --shadow-md: rgba(24, 24, 27, 0.07);
@@ -138,6 +139,7 @@
     --border: rgba(255, 255, 255, 0.09);
     --border-light: rgba(255, 255, 255, 0.05);
     --header-bg: rgba(26, 24, 22, 0.78);
+    --nav-glass: var(--header-bg);
     --header-border: rgba(255, 255, 255, 0.07);
     --shadow-sm: rgba(0, 0, 0, 0.22);
     --shadow-md: rgba(0, 0, 0, 0.42);
@@ -259,7 +261,7 @@ ol {
 }
 
 .main-header {
-    background-color: var(--header-bg);
+    background-color: var(--nav-glass);
     color: var(--text-heading);
     padding: 16px 0;
     box-shadow: 0 1px 3px var(--shadow-sm), 0 4px 12px var(--shadow-md);
@@ -535,7 +537,7 @@ ol {
 
 .right-column h2 {
     font-family: var(--font-display);
-    font-size: var(--text-xl);
+    font-size: clamp(1.5rem, 1.35rem + 0.4vw, 1.625rem);
     color: var(--text-primary);
     display: inline-block;
     border-bottom: var(--accent-line-width) solid var(--accent-border);
@@ -548,6 +550,10 @@ ol {
 
 .section-block > h2 + p {
     margin-top: 14px;
+}
+
+.section-block > h2 + :is(.experience, .project-item) h3 {
+    margin-top: 20px;
 }
 
 .text-justify {
@@ -753,9 +759,9 @@ ol {
 }
 
 h3 {
-    font-size: var(--text-lg);
+    font-size: 1.125rem;
     color: var(--text-heading);
-    font-weight: 600;
+    font-weight: 550;
     letter-spacing: var(--tracking-snug);
     line-height: var(--leading-snug);
     margin: 16px 0 12px;
@@ -1300,13 +1306,13 @@ h3 {
         font-size: 0.8rem;
     }
 
-    .right-column h2 {
-        font-size: clamp(1.3rem, 4.8vw, var(--text-xl));
-    }
-
     .right-column h3 {
         font-size: clamp(1.02rem, 4.2vw, var(--text-lg));
         line-height: var(--leading-snug);
+    }
+
+    .right-column h3:not(.wordcloud-frame__title) {
+        font-size: clamp(1.02rem, 4.2vw, 1.125rem);
     }
 
     .project-images-scroll-container img {
