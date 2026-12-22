@@ -20,29 +20,28 @@
     <link rel="canonical" href="https://qianyhp.github.io/">
     <link rel="icon" type="image/png" href="images/favicon.png">
     <script>
-        (function () {
-            var t = localStorage.getItem('theme');
-            if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-            document.documentElement.setAttribute('data-theme', t);
-        })();
+        // Apply a saved preference before the first paint, even on slow connections.
+        {
+            let saved;
+            try { saved = localStorage.getItem('theme'); } catch {}
+            const system = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            document.documentElement.dataset.theme = ['dark', 'light'].includes(saved) ? saved : system;
+        }
     </script>
-    <link rel="stylesheet" href="style.css?v=publications-note-3">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Source+Sans+3:ital,wght@0,400;0,600;0,700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=reference-1">
+    <script defer src="script.js?v=reference-1"></script>
 </head>
 <body>
 
     <header class="main-header">
         <div class="header-content">
-            <h1 class="site-title"><a href="index.html">Haopeng Deng</a></h1>
-            <nav class="main-nav">
+            <h1 class="site-title"><a href="index.html" aria-current="page">Haopeng Deng</a></h1>
+            <nav class="main-nav" aria-label="Main">
                 <ul>
                     <li><a href="research.html">Research</a></li>
                     <li><a href="assets/CV.pdf" target="_blank" rel="noopener noreferrer">CV</a></li>
                     <li>
-                        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Dark mode">
+                        <button type="button" id="theme-toggle" class="theme-toggle" hidden aria-label="Toggle dark mode" title="Dark mode">
                             <i class="fas fa-moon" aria-hidden="true"></i>
                         </button>
                     </li>
@@ -53,21 +52,23 @@
 
     <div class="container">
         <aside class="left-column">
-            <div class="profile-section">
-                <img src="images/profile2.jpg" alt="Profile photo" class="profile-photo">
-                <h2>Haopeng Deng</h2>
-                <p class="profile-tagline">Transportation Science · Intelligent Systems · Mixed-Autonomy</p>
+            <div class="profile-details">
+                <div class="profile-section">
+                    <img src="images/profile2.jpg" alt="Haopeng Deng" width="140" height="140" fetchpriority="high" class="profile-photo">
+                    <h2>Haopeng Deng</h2>
+                    <p class="profile-tagline">Transportation Science<br>Intelligent Systems<span> · </span>Mixed-Autonomy</p>
+                </div>
+                <nav class="contact-info" aria-label="Contact and profiles">
+                    <ul>
+                        <li class="contact-location"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Guangzhou, China</li>
+                        <li><a href="mailto:qianyhp@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i><span class="contact-label">Email</span></a></li>
+                        <li><a href="https://www.linkedin.com/in/haopeng-deng-737480374/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i><span class="contact-label">LinkedIn</span></a></li>
+                        <li><a href="https://github.com/qianyhp" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i><span class="contact-label">GitHub</span></a></li>
+                        <li><a href="https://scholar.google.com/citations?user=CLAjsQEAAAAJ" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar"><i class="fas fa-graduation-cap" aria-hidden="true"></i><span class="contact-label">Google Scholar</span></a></li>
+                        <li><a href="https://www.researchgate.net/profile/Haopeng-Deng-4" target="_blank" rel="noopener noreferrer" aria-label="ResearchGate"><i class="fab fa-researchgate" aria-hidden="true"></i><span class="contact-label">ResearchGate</span></a></li>
+                    </ul>
+                </nav>
             </div>
-            <nav class="contact-info">
-                <ul>
-                    <li class="contact-location"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Guangzhou, China</li>
-                    <li><a href="mailto:qianyhp@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i><span class="contact-label">Email</span></a></li>
-                    <li><a href="https://www.linkedin.com/in/haopeng-deng-737480374/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i><span class="contact-label">LinkedIn</span></a></li>
-                    <li><a href="https://github.com/qianyhp" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i><span class="contact-label">GitHub</span></a></li>
-                    <li><a href="https://scholar.google.com/citations?user=CLAjsQEAAAAJ" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar"><i class="fas fa-graduation-cap" aria-hidden="true"></i><span class="contact-label">Google Scholar</span></a></li>
-                    <li><a href="https://www.researchgate.net/profile/Haopeng-Deng-4" target="_blank" rel="noopener noreferrer" aria-label="ResearchGate"><i class="fab fa-researchgate" aria-hidden="true"></i><span class="contact-label">ResearchGate</span></a></li>
-                </ul>
-            </nav>
         </aside>
 
         <main class="right-column">
@@ -75,9 +76,6 @@
             <section class="section-block" id="about-me">
                 <h2>About Me</h2>
                 <p class="text-justify">Hi, I'm Haopeng Deng, a graduate of Guangzhou Maritime University who recently completed summer research at MIT. I'm interested in how local interactions give rise to collective behavior and how a few targeted interventions can steer the system's evolution. My research explores traffic dynamics at both the flow and network scales, particularly in mixed-autonomy settings. I'm actively seeking PhD opportunities for Fall 2027.</p>
-                <div class="callout-box">
-                <strong>Open to Collaboration:</strong> I love doing research and am always eager to connect with anyone sharing similar interests. Drop me an email anytime at <a href="mailto:qianyhp@gmail.com">qianyhp@gmail.com</a>!
-                </div>
             </section>
 
             <!-- Interests & Skills -->
@@ -99,148 +97,170 @@
                 </div>
             </section>
 
-<!-- Publications -->
-<section class="section-block" id="publications">
-  <div class="publications-heading"><h2>Publications</h2><p class="research-author-key"><sup>†</sup> Equal contribution &emsp;<sup>*</sup> Corresponding author</p></div>
-  <h3>Conference Papers</h3>
-  <ol>
-    <li>
-      <strong>Deng, H.</strong>, He, S.<sup>*</sup>, & Wang, D. (2026).
-      FLAT: Smoothing the Rugged Landscape for Learnable, Sample-Efficient Traffic Calibration.
-      Submitted to <em>The 38th IEEE Intelligent Vehicles Symposium (IV)</em>.
-      <a href="https://doi.org/10.48550/arXiv.2610.04337" target="_blank" rel="noopener noreferrer">[arXiv]</a>
-    </li>
-    <li>
-      <strong>Deng, H.</strong><sup>†</sup>, Zheng, F.<sup>†</sup>, & Xia, X.<sup>*</sup> (2026).
-      SpinFlow: A Physics-Informed Spin Field Framework for Traffic Phase Inference and Transition Detection.
-      <em>The 29th IEEE International Conference on Intelligent Transportation Systems (ITSC)</em>. <strong>(Oral Presenter)</strong>.
-      <a href="https://doi.org/10.48550/arXiv.2605.23306" target="_blank" rel="noopener noreferrer">[arXiv]</a>
-    </li>
-    <li>
-      <strong>Deng, H.</strong>, Zheng, F., Ma, K., et al. (2025).
-      Adaptive Truncated Schatten Norm for Traffic Data Imputation with Complex Missing Patterns.
-      <em>The 25th COTA International Conference of Transportation Professionals (CICTP)</em>. <strong>(Best Poster Award)</strong>.
-      <a href="https://doi.org/10.1061/9780784486269.009" target="_blank">[DOI]</a>
-    </li>
-    <li>
-      Xia, X., <strong>Deng, H.</strong><sup>*</sup>, Ye, Y. (2026).
-      Fundamental Diagram Modeling and Simulation of Mixed Traffic Flow Considering Functional Degradation.
-      <em>The 26th CICTP</em>. <a href="https://doi.org/10.1061/9780784486948.031" target="_blank" rel="noopener noreferrer">[DOI]</a>
-    </li>
-  </ol>
+            <!-- Publications -->
+            <section class="section-block" id="publications">
+                <div class="publications-heading">
+                    <h2>Publications</h2>
+                    <p class="research-author-key"><span><sup>†</sup> Equal contribution</span> <span><sup>*</sup> Corresponding author</span></p>
+                </div>
+                <h3>Conference Papers</h3>
+                <ol>
+                    <li>
+                        <strong>Deng, H.</strong>, He, S.<sup>*</sup>, &amp; Wang, D. (2026).
+                        FLAT: Smoothing the Rugged Landscape for Learnable, Sample-Efficient Traffic Calibration.
+                        Submitted to <em>The 38th IEEE Intelligent Vehicles Symposium (IV)</em>.&nbsp;<a href="https://doi.org/10.48550/arXiv.2610.04337" target="_blank" rel="noopener noreferrer">[arXiv]</a>
+                    </li>
+                    <li>
+                        <strong>Deng, H.</strong><sup>†</sup>, Zheng, F.<sup>†</sup>, &amp; Xia, X.<sup>*</sup> (2026).
+                        SpinFlow: A Physics-Informed Spin Field Framework for Traffic Phase Inference and Transition Detection.
+                        <em>The 29th IEEE International Conference on Intelligent Transportation Systems (ITSC)</em>. <strong>(Oral Presenter)</strong>.&nbsp;<a href="https://doi.org/10.48550/arXiv.2605.23306" target="_blank" rel="noopener noreferrer">[arXiv]</a>
+                    </li>
+                    <li>
+                        <strong>Deng, H.</strong>, Zheng, F., Ma, K., et al. (2025).
+                        Adaptive Truncated Schatten Norm for Traffic Data Imputation with Complex Missing Patterns.
+                        <em>The 25th COTA International Conference of Transportation Professionals (CICTP)</em>. <strong>(Best Poster Award)</strong>.&nbsp;<a href="https://doi.org/10.1061/9780784486269.009" target="_blank" rel="noopener noreferrer">[DOI]</a>
+                    </li>
+                    <li>
+                        Xia, X., <strong>Deng, H.</strong><sup>*</sup>, Ye, Y. (2026).
+                        Fundamental Diagram Modeling and Simulation of Mixed Traffic Flow Considering Functional Degradation.
+                        <em>The 26th CICTP</em>.&nbsp;<a href="https://doi.org/10.1061/9780784486948.031" target="_blank" rel="noopener noreferrer">[DOI]</a>
+                    </li>
+                </ol>
 
-  <h3>Journal Articles</h3>
-  <ol>
-    <li>
-      Xia, X.<sup>*</sup>, <strong>Deng, H.</strong>, Tang, J., et al. (2025).
-      Dynamic Traffic Assignment under Mixed Traffic: Modeling, Evolution, and Solution Approaches.
-      <em>Journal of Transport Science and Engineering</em>. <strong>(Cover Paper, Oral Presentation at <em>AIAT 2025</em>)</strong>.
-      <a href="https://doi.org/10.16544/j.cnki.cn43-1494/u.20251007001" target="_blank" rel="noopener noreferrer"><strong>[DOI]</strong></a>
-      <a href="https://doi.org/10.1007/978-981-95-8060-6_12" target="_blank" rel="noopener noreferrer"><strong>[AIAT]</strong></a>
-    </li>
-    <li>
-      Wang, Y., Li, L., <strong>Deng, H.</strong>, et al. (2026).
-      Sparse Stochastic Optimal Control under Control-Dependent Diffusion and Time-Varying Dynamics.
-      <em>Journal of Dynamical and Control Systems</em>.
-      <a href="https://doi.org/10.1007/s10883-026-09784-1" target="_blank">[DOI]</a>
-    </li>
-    <li>
-      <strong>Deng, H.</strong>, Tang, J., Zhan, L., et al. (2026).
-      Research on Traffic Governance Optimization in Kaiping City Based on a GRA–FCE Integrated Framework.
-      <em>Journal of Transportation Engineering</em>.
-      <a href="https://doi.org/10.13986/j.cnki.jote.2026.04.011" target="_blank">[DOI]</a>
-    </li>
-    <li>
-      <strong>Deng, H.</strong>, Ma, K., Zhan, L., et al. (2026).
-      Structural Equation Modeling of the Relationships among Traffic Safety KAP in Small-Medium Cities.
-      <em>Journal of Transportation Engineering</em>.
-      <a href="https://doi.org/10.13986/j.cnki.jote.2026.04.002" target="_blank">[DOI]</a>
-    </li>
-  </ol>
+                <h3>Journal Articles</h3>
+                <ol>
+                    <li>
+                        Xia, X.<sup>*</sup>, <strong>Deng, H.</strong>, Tang, J., et al. (2025).
+                        Dynamic Traffic Assignment under Mixed Traffic: Modeling, Evolution, and Solution Approaches.
+                        <em>Journal of Transport Science and Engineering</em>. <strong>(Cover Paper, Oral Presentation at <em>AIAT 2025</em>)</strong>.&nbsp;<a href="https://doi.org/10.16544/j.cnki.cn43-1494/u.20251007001" target="_blank" rel="noopener noreferrer"><strong>[DOI]</strong></a>
+                        <a href="https://doi.org/10.1007/978-981-95-8060-6_12" target="_blank" rel="noopener noreferrer"><strong>[AIAT]</strong></a>
+                    </li>
+                    <li>
+                        Wang, Y., Li, L., <strong>Deng, H.</strong>, et al. (2026).
+                        Sparse Stochastic Optimal Control under Control-Dependent Diffusion and Time-Varying Dynamics.
+                        <em>Journal of Dynamical and Control Systems</em>.&nbsp;<a href="https://doi.org/10.1007/s10883-026-09784-1" target="_blank" rel="noopener noreferrer">[DOI]</a>
+                    </li>
+                    <li>
+                        <strong>Deng, H.</strong>, Tang, J., Zhan, L., et al. (2026).
+                        Research on Traffic Governance Optimization in Kaiping City Based on a GRA–FCE Integrated Framework.
+                        <em>Journal of Transportation Engineering</em>.&nbsp;<a href="https://doi.org/10.13986/j.cnki.jote.2026.04.011" target="_blank" rel="noopener noreferrer">[DOI]</a>
+                    </li>
+                    <li>
+                        <strong>Deng, H.</strong>, Ma, K., Zhan, L., et al. (2026).
+                        Structural Equation Modeling of the Relationships among Traffic Safety KAP in Small-Medium Cities.
+                        <em>Journal of Transportation Engineering</em>.&nbsp;<a href="https://doi.org/10.13986/j.cnki.jote.2026.04.002" target="_blank" rel="noopener noreferrer">[DOI]</a>
+                    </li>
+                </ol>
+            </section>
 
-</section>
-            
-<!-- Projects -->
-<section class="section-block" id="research-experiences">
-    <h2>Research Experiences</h2>
+            <!-- Research Experiences -->
+            <section class="section-block" id="research-experiences">
+                <h2>Research Experiences</h2>
 
-    <div class="experience" id="mit-summer-research">
-        <h3>MIT–UF–NEU Joint Summer Research Camp</h3>
-        <p class="meta-line"><em>Inference-Time Behavior Shaping of Autoregressive Driving Priors for Mixed Traffic Control</em> <span class="meta-date">05/2026–10/2026</span></p>
-        <p class="text-justify">I worked with Ryan Hardesty Lewis in Prof. Cathy Wu's lab on inference-time behavior shaping for pretrained autoregressive driving models. I developed a framework that repeatedly selects the model's native short-horizon actions to steer a CAV and built a closed-loop platform integrating SMART/CAT-K, MetaDrive, and reactive IDM/MOBIL traffic. Using matched counterfactual rollouts and execution audits, I established repeatable CAV control across four traffic setups. I also traced traffic responses across six geometry–seed cases, linking the CAV's motion to neighboring vehicles' observations, applied controls, and speeds.</p>
-        <div class="project-images-scroll-container">
-            <img src="images/mit-research-overview-v2.webp" alt="Inference-time behavior shaping: research overview" loading="lazy" decoding="async">
-            <img src="images/mit-counterfactual-comparison.webp" alt="Matched counterfactual comparison of native actions" loading="lazy" decoding="async">
-            <img src="images/mit-traffic-response-v3.webp" alt="Traffic response to repeated native action selection" loading="lazy" decoding="async">
-            <img src="images/mit-road-units-v3.webp" alt="Eight reusable road-unit layouts for scenario construction" loading="lazy" decoding="async">
-        </div>
-    </div>
+                <div class="experience" id="mit-summer-research">
+                    <h3>MIT–UF–NEU Joint Summer Research Camp</h3>
+                    <p class="meta-line"><em>Inference-Time Behavior Shaping of Autoregressive Driving Priors for Mixed Traffic Control</em> <span class="meta-date">05/2026–10/2026</span></p>
+                    <p class="text-justify">I worked with Ryan Hardesty Lewis in Prof. Cathy Wu's lab on inference-time behavior shaping for pretrained autoregressive driving models. I developed a framework that repeatedly selects the model's native short-horizon actions to steer a CAV and built a closed-loop platform integrating SMART/CAT-K, MetaDrive, and reactive IDM/MOBIL traffic. Using matched counterfactual rollouts and execution audits, I established repeatable CAV control across four traffic setups. I also traced traffic responses across six geometry–seed cases, linking the CAV's motion to neighboring vehicles' observations, applied controls, and speeds.</p>
+                    <div class="project-images-scroll-container">
+                        <a href="images/mit-research-overview-v2.webp" target="_blank" rel="noopener noreferrer" draggable="false">
+                            <img src="images/mit-research-overview-v2.webp" alt="Inference-time behavior shaping: research overview" width="3840" height="1434" loading="lazy" decoding="async" draggable="false">
+                        </a>
+                        <a href="images/mit-counterfactual-comparison.webp" target="_blank" rel="noopener noreferrer" draggable="false">
+                            <img src="images/mit-counterfactual-comparison.webp" alt="Matched counterfactual comparison of native actions" width="4450" height="1550" loading="lazy" decoding="async" draggable="false">
+                        </a>
+                        <a href="images/mit-traffic-response-v3.webp" target="_blank" rel="noopener noreferrer" draggable="false">
+                            <img src="images/mit-traffic-response-v3.webp" alt="Traffic response to repeated native action selection" width="4388" height="1550" loading="lazy" decoding="async" draggable="false">
+                        </a>
+                        <a href="images/mit-road-units-v3.webp" target="_blank" rel="noopener noreferrer" draggable="false">
+                            <img src="images/mit-road-units-v3.webp" alt="Eight reusable road-unit layouts for scenario construction" width="3312" height="1556" loading="lazy" decoding="async" draggable="false">
+                        </a>
+                    </div>
+                </div>
 
+                <div class="experience">
+                    <h3>Guangdong Provincial Special Fund for Science and Technology Innovation Strategy</h3>
+                    <p class="meta-line"><em>Cooperative Game-Based Network Traffic Assignment for Urban Transportation Efficiency</em> <span class="meta-date">02/2024–06/2026</span></p>
+                    <p class="text-justify">
+                        I led a project on cooperative traffic assignment, investigating the user equilibrium–system optimum continuum in mixed traffic. I introduced a two-dimensional framework based on automation and connectivity levels to characterize vehicle heterogeneity beyond CAV penetration alone. I formulated a two-class variational-inequality model separating cooperative vehicle share from cooperation level and explored adaptive mirror–projection methods for equilibrium computation. Simulations on a shared-bottleneck network showed that cooperation could reduce total travel time while increasing it for some origin–destination pairs. I also authored a systematic review of dynamic traffic assignment in mixed traffic, synthesizing over 120 sources on equilibrium evolution, solution algorithms, and research trends. I coordinated team tasks and mentored junior researchers.
+                    </p>
+                    <div class="project-images-scroll-container">
+                        <a href="images/project1_fig1.jpg" target="_blank" rel="noopener noreferrer" draggable="false">
+                            <img src="images/project1_fig1.jpg" alt="Automation and connectivity levels alongside traffic oscillations in mixed vehicle platoons" width="14999" height="5182" loading="lazy" decoding="async" draggable="false">
+                        </a>
+                        <a href="images/project1_fig2.png" target="_blank" rel="noopener noreferrer" draggable="false">
+                            <img src="images/project1_fig2.png" alt="Vehicle mix over time and distributions of automation and connectivity across five stages" width="2124" height="1000" loading="lazy" decoding="async" draggable="false">
+                        </a>
+                        <a href="images/project1_fig3.jpg" target="_blank" rel="noopener noreferrer" draggable="false">
+                            <img src="images/project1_fig3.jpg" alt="Stable and unstable traffic regimes with examples at an intersection, a roundabout and a merge" width="6681" height="2798" loading="lazy" decoding="async" draggable="false">
+                        </a>
+                    </div>
+                </div>
 
-    <div class="experience">
-        <h3>Guangdong Provincial Special Fund for Science and Technology Innovation Strategy</h3>
-        <p class="meta-line"><em>Cooperative Game-Based Network Traffic Assignment for Urban Transportation Efficiency</em> <span class="meta-date">02/2024-06/2026</span></p>
-        <p class="text-justify">
-                I led a project on cooperative traffic assignment, investigating the user equilibrium–system optimum continuum in mixed traffic. I introduced a two-dimensional framework based on automation and connectivity levels to characterize vehicle heterogeneity beyond CAV penetration alone. I formulated a two-class variational-inequality model separating cooperative vehicle share from cooperation level and explored adaptive mirror–projection methods for equilibrium computation. Simulations on a shared-bottleneck network showed that cooperation could reduce total travel time while increasing it for some origin–destination pairs. I also authored a systematic review of dynamic traffic assignment in mixed traffic, synthesizing over 120 sources on equilibrium evolution, solution algorithms, and research trends. I coordinated team tasks and mentored junior researchers.
-        </p>
-        <div class="project-images-scroll-container">
-            <img src="images/project1_fig1.jpg" alt="Project 1 Image 1" loading="lazy" decoding="async">
-            <img src="images/project1_fig2.png" alt="Project 1 Image 2" loading="lazy" decoding="async">
-            <img src="images/project1_fig3.jpg" alt="Project 1 Image 3" loading="lazy" decoding="async">
-            </div>
-    </div>
+                <div class="experience">
+                    <h3>Guangdong Provincial College Student Innovation and Entrepreneurship Training Program</h3>
+                    <p class="meta-line"><em>Recognition of Urban Traffic Equilibrium States under Air–Ground Collaborative Monitoring</em> <span class="meta-date">11/2024–02/2026</span></p>
+                    <p class="text-justify">
+                        As a core member, I contributed to developing an intelligent system for recognizing urban traffic equilibrium states, integrating data from roadside sensors, UAVs, and probe vehicles. My team aimed to construct high-dimensional traffic flow tensors and explore data loss structures—including element-wise, fiber-wise, and mixed loss—to improve data recovery algorithms. I developed an adaptive truncated Schatten norm-based model (LRTC-ATSN) for recovering traffic data with complex missing patterns, improving MAPE by 10.6% and RMSE by 6.1%. I also proposed SpinFlow, a physics-informed model driven by a latent spin field to capture competitive equilibrium among traffic phases, combined with an Expectation-Maximization algorithm to infer synchronized flow emergence from aerial trajectory data.
+                    </p>
+                    <div class="project-images-scroll-container">
+                        <a href="images/project2_fig1.png" target="_blank" rel="noopener noreferrer" draggable="false">
+                            <img src="images/project2_fig1.png" alt="Element-wise, fiber-wise and mixed patterns of missing traffic observations" width="2039" height="1045" loading="lazy" decoding="async" draggable="false">
+                        </a>
+                        <a href="images/project2_fig2.png" target="_blank" rel="noopener noreferrer" draggable="false">
+                            <img src="images/project2_fig2.png" alt="LRTC-ATSN reconstructs a traffic tensor from incomplete location and time observations" width="2429" height="925" loading="lazy" decoding="async" draggable="false">
+                        </a>
+                        <a href="images/project2_fig3.png" target="_blank" rel="noopener noreferrer" draggable="false">
+                            <img src="images/project2_fig3.png" alt="SpinFlow maps local spin components to weights for three competing traffic phases" width="2364" height="1139" loading="lazy" decoding="async" draggable="false">
+                        </a>
+                        <a href="images/project2_fig4.png" target="_blank" rel="noopener noreferrer" draggable="false">
+                            <img src="images/project2_fig4.png" alt="Space–time speed maps for free, synchronized and congested traffic and a comparison of the regimes" width="1227" height="888" loading="lazy" decoding="async" draggable="false">
+                        </a>
+                    </div>
+                </div>
 
-    <div class="experience">
-        <h3>Guangdong Provincial College Student Innovation and Entrepreneurship Training Program</h3>
-        <p class="meta-line"><em>Recognition of Urban Traffic Equilibrium States under Air–Ground Collaborative Monitoring</em> <span class="meta-date">11/2024-02/2026</span></p>
-        <p class="text-justify">
-            As a core member, I contributed to developing an intelligent system for recognizing urban traffic equilibrium states, integrating data from roadside sensors, UAVs, and probe vehicles. My team aimed to construct high-dimensional traffic flow tensors and explore data loss structures—including element-wise, fiber-wise, and mixed loss—to improve data recovery algorithms. I developed an adaptive truncated Schatten norm-based model (LRTC-ATSN) for recovering traffic data with complex missing patterns, improving MAPE by 10.6% and RMSE by 6.1%. I also proposed SpinFlow, a physics-informed model driven by a latent spin field to capture competitive equilibrium among traffic phases, combined with an Expectation-Maximization algorithm to infer synchronized flow emergence from aerial trajectory data.
-        </p>
-        <div class="project-images-scroll-container">
-            <img src="images/project2_fig1.png" alt="Project 2 Image 1" loading="lazy" decoding="async">
-            <img src="images/project2_fig2.png" alt="Project 2 Image 2" loading="lazy" decoding="async">
-            <img src="images/project2_fig3.png" alt="Project 2 Image 3" loading="lazy" decoding="async">
-            <img src="images/project2_fig4.png" alt="Project 2 Image 4" loading="lazy" decoding="async">
-        </div>
-    </div>
+                <div class="experience">
+                    <h3>High-Quality Development Project for Hundred Counties, Thousand Towns, Myriad Villages</h3>
+                    <p class="meta-line"><em>Investigation and Research on Traffic Safety and Planning in Kaiping City</em> <span class="meta-date">07/2024</span></p>
+                    <p class="text-justify">
+                        I led a team investigating traffic safety and planning in Kaiping City, working with the Kaiping Municipal Transportation Bureau to analyze accident and violation data and identify crash hotspots and hazard types. My team conducted on-site surveys, interviews, and drone photography to gather data on traffic flow, vehicle management, pedestrian movement, and infrastructure. I applied SPSS and LLM tools to analyze the survey and interview data, identifying recurring issues and proposing solutions that were later adopted by the Municipal Transportation Bureau. I also authored two papers from this project: one using Structural Equation Modeling to examine the relationship between traffic safety behavior and attitudes, and another assessing Kaiping's traffic governance through Grey Relational Analysis and Fuzzy Evaluation.
+                    </p>
+                    <div class="project-images-scroll-container">
+                        <a href="images/project3_fig1.png" target="_blank" rel="noopener noreferrer" draggable="false">
+                            <img src="images/project3_fig1.png" alt="Field interviews, aerial intersection surveys and traffic planning meetings in Kaiping" width="1851" height="926" loading="lazy" decoding="async" draggable="false">
+                        </a>
+                        <a href="images/project3_fig2.png" target="_blank" rel="noopener noreferrer" draggable="false">
+                            <img src="images/project3_fig2.png" alt="Structural equation model of traffic safety knowledge, attitudes and practices" width="950" height="314" loading="lazy" decoding="async" draggable="false">
+                        </a>
+                        <a href="images/project3_fig3.png" target="_blank" rel="noopener noreferrer" draggable="false">
+                            <img src="images/project3_fig3.png" alt="Heatmap of traffic safety and planning evaluations across respondent groups" width="1625" height="863" loading="lazy" decoding="async" draggable="false">
+                        </a>
+                    </div>
+                </div>
+            </section>
 
-    <div class="experience">
-        <h3>High-Quality Development Project for Hundred Counties, Thousand Towns, Myriad Villages</h3>
-        <p class="meta-line"><em>Investigation and Research on Traffic Safety and Planning in Kaiping City</em> <span class="meta-date">07/2024</span></p>
-        <p class="text-justify">
-            I led a team investigating traffic safety and planning in Kaiping City, working with the Kaiping Municipal Transportation Bureau to analyze accident and violation data and identify crash hotspots and hazard types. My team conducted on-site surveys, interviews, and drone photography to gather data on traffic flow, vehicle management, pedestrian movement, and infrastructure. I applied SPSS and LLM tools to analyze the survey and interview data, identifying recurring issues and proposing solutions that were later adopted by the Municipal Transportation Bureau. I also authored two papers from this project: one using Structural Equation Modeling to examine the relationship between traffic safety behavior and attitudes, and another assessing Kaiping's traffic governance through Grey Relational Analysis and Fuzzy Evaluation.
-        </p>
-        <div class="project-images-scroll-container">
-            <img src="images/project3_fig1.png" alt="Project 3 Image 1" loading="lazy" decoding="async">
-            <img src="images/project3_fig2.png" alt="Project 3 Image 2" loading="lazy" decoding="async">
-            <img src="images/project3_fig3.png" alt="Project 3 Image 3" loading="lazy" decoding="async">
-        </div>
-    </div>
-</section>
-            
-<!-- Academic Visits -->
-<section class="section-block" id="academic-exchange">
-  <h2>Academic Visits</h2>
+            <!-- Academic Visits -->
+            <section class="section-block" id="academic-exchange">
+                <h2>Academic Visits</h2>
 
-  <div class="project-item">
-    <h3>MIT-UF-NEU Joint Summer Research Camp</h3>
-    <p class="meta-line"><em>Massachusetts Institute of Technology</em> <span class="meta-date">05/2026 – 10/2026</span></p>
-    <p class="text-justify">
-           Selected as one of 41 participants, I joined a research community spanning urban science, transportation engineering, and AI. Exchanges with faculty, mentors, and peers deepened my interest in learning and control for autonomous systems, especially how agents make decisions when others adapt to their actions.
-    </p>
-  </div>
-  <div class="project-item">
-    <h3>Smart Sustainable Cities and Transportation Winter School</h3>
-    <p class="meta-line"><em>Tsinghua University & Technical University of Munich</em> <span class="meta-date">12/2025</span></p>
-    <p class="text-justify">
-           Selected as one of 67 participants, I completed 11 modules on data-driven modeling, digital twins, and autonomous driving. It helped me see transportation problems not just as technical optimization, but as societal systems, where algorithmic design needs to account for real-world uncertainty and human factors.
-    </p>
-  </div>
-</section>
-    
-            <!-- Awards & Honors -->
+                <div class="project-item">
+                    <h3>MIT-UF-NEU Joint Summer Research Camp</h3>
+                    <p class="meta-line"><em>Massachusetts Institute of Technology</em> <span class="meta-date">05/2026–10/2026</span></p>
+                    <p class="text-justify">
+                        Selected as one of 41 participants, I joined a research community spanning urban science, transportation engineering, and AI. Exchanges with faculty, mentors, and peers deepened my interest in learning and control for autonomous systems, especially how agents make decisions when others adapt to their actions.
+                    </p>
+                </div>
+                <div class="project-item">
+                    <h3>Smart Sustainable Cities and Transportation Winter School</h3>
+                    <p class="meta-line"><em>Tsinghua University &amp; Technical University of Munich</em> <span class="meta-date">12/2025</span></p>
+                    <p class="text-justify">
+                        Selected as one of 67 participants, I completed 11 modules on data-driven modeling, digital twins, and autonomous driving. It helped me see transportation problems not just as technical optimization, but as societal systems, where algorithmic design needs to account for real-world uncertainty and human factors.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Awards &amp; Honors -->
             <section class="section-block" id="awards-honors">
-                <h2>Awards & Honors</h2>
+                <h2>Awards &amp; Honors</h2>
                 <ul>
                     <li class="meta-line"><span class="meta-line__body">IEEE ITSS Travel Grant, The 29th ITSC Conference, ITSS</span> <span class="meta-date">2026</span></li>
                     <li class="meta-line"><span class="meta-line__body">Best Poster Award, The 25th CICTP Conference, COTA</span> <span class="meta-date">2025</span></li>
@@ -251,6 +271,7 @@
                     <li class="meta-line"><span class="meta-line__body">Science and Technology Innovation Model Scholarship, Guangzhou Maritime University</span> <span class="meta-date">2024</span></li>
                 </ul>
             </section>
+
             <!-- Off the Clock -->
             <section class="section-block" id="off-the-clock">
                 <h2>Off the Clock</h2>
@@ -259,39 +280,39 @@
         </main>
     </div>
 
-    <nav class="section-jumper" aria-label="Page sections">
-        <button type="button" class="section-jumper__handle" aria-label="Open page navigation" aria-expanded="false">
+    <nav class="section-jumper" hidden aria-label="Page sections">
+        <button type="button" class="section-jumper__handle" aria-controls="section-controls" aria-label="Open page navigation" aria-expanded="false">
             <i class="fas fa-grip-lines-vertical" aria-hidden="true"></i>
         </button>
-        <div class="section-jumper__panel">
-        <button type="button" class="section-jumper__btn section-jumper__btn--edge" data-action="top" aria-label="Back to top">
-            <i class="fas fa-angles-up" aria-hidden="true"></i>
-        </button>
-        <span class="section-jumper__divider" aria-hidden="true"></span>
-        <button type="button" class="section-jumper__btn" data-dir="prev" aria-label="Previous section">
-            <i class="fas fa-chevron-up" aria-hidden="true"></i>
-        </button>
-        <div class="section-jumper__menu">
-            <button type="button" class="section-jumper__toggle" aria-expanded="false" aria-haspopup="true" aria-controls="section-jumper-list" aria-label="Jump to section" title="Sections">
-                <i class="fas fa-list-ul" aria-hidden="true"></i>
+        <div class="section-jumper__panel" id="section-controls">
+            <button type="button" class="section-jumper__btn section-jumper__btn--edge" data-action="top" aria-label="Back to top">
+                <i class="fas fa-angles-up" aria-hidden="true"></i>
             </button>
-            <ul class="section-jumper__dropdown" id="section-jumper-list" hidden>
-                <li><a href="#about-me">About Me</a></li>
-                <li><a href="#interests-skills">Interests &amp; Skills</a></li>
-                <li><a href="#publications">Publications</a></li>
-                <li><a href="#research-experiences">Research</a></li>
-                <li><a href="#academic-exchange">Exchange</a></li>
-                <li><a href="#awards-honors">Awards</a></li>
-                <li><a href="#off-the-clock">Off the Clock</a></li>
-            </ul>
-        </div>
-        <button type="button" class="section-jumper__btn" data-dir="next" aria-label="Next section">
-            <i class="fas fa-chevron-down" aria-hidden="true"></i>
-        </button>
-        <span class="section-jumper__divider" aria-hidden="true"></span>
-        <button type="button" class="section-jumper__btn section-jumper__btn--edge" data-action="bottom" aria-label="Back to bottom">
-            <i class="fas fa-angles-down" aria-hidden="true"></i>
-        </button>
+            <span class="section-jumper__divider" aria-hidden="true"></span>
+            <button type="button" class="section-jumper__btn" data-dir="prev" aria-label="Previous section">
+                <i class="fas fa-chevron-up" aria-hidden="true"></i>
+            </button>
+            <div class="section-jumper__menu">
+                <button type="button" class="section-jumper__toggle" aria-expanded="false" aria-controls="section-jumper-list" aria-label="Jump to section" title="Sections">
+                    <i class="fas fa-list-ul" aria-hidden="true"></i>
+                </button>
+                <ul class="section-jumper__dropdown" id="section-jumper-list" hidden>
+                    <li><a href="#about-me">About Me</a></li>
+                    <li><a href="#interests-skills">Interests &amp; Skills</a></li>
+                    <li><a href="#publications">Publications</a></li>
+                    <li><a href="#research-experiences">Research Experiences</a></li>
+                    <li><a href="#academic-exchange">Academic Visits</a></li>
+                    <li><a href="#awards-honors">Awards &amp; Honors</a></li>
+                    <li><a href="#off-the-clock">Off the Clock</a></li>
+                </ul>
+            </div>
+            <button type="button" class="section-jumper__btn" data-dir="next" aria-label="Next section">
+                <i class="fas fa-chevron-down" aria-hidden="true"></i>
+            </button>
+            <span class="section-jumper__divider" aria-hidden="true"></span>
+            <button type="button" class="section-jumper__btn section-jumper__btn--edge" data-action="bottom" aria-label="Go to bottom">
+                <i class="fas fa-angles-down" aria-hidden="true"></i>
+            </button>
         </div>
     </nav>
 
@@ -300,11 +321,5 @@
             <p class="site-quote__text">“The most beautiful thing we can experience is the mysterious. It is the source of all true art and science.”</p>
         </blockquote>
     </footer>
-
-    <script src="script.js"></script>
 </body>
 </html>
-
-
-
-
