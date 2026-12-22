@@ -6,7 +6,6 @@
     function setTheme(theme) {
         const dark = theme === 'dark';
         root.dataset.theme = theme;
-        themeButton.querySelector('i').className = dark ? 'fas fa-sun' : 'fas fa-moon';
         themeButton.title = dark ? 'Light mode' : 'Dark mode';
         themeButton.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
     }
