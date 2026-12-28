@@ -28,7 +28,7 @@
             document.documentElement.dataset.theme = ['dark', 'light'].includes(saved) ? saved : system;
         }
     </script>
-    <link rel="stylesheet" href="style.css?v=theme-8">
+    <link rel="stylesheet" href="style.css?v=theme-9">
     <script defer src="script.js?v=motion-2"></script>
 </head>
 <body>
@@ -83,12 +83,12 @@
             <section class="section-block" id="ongoing-work">
                 <h2>Ongoing Work</h2>
                 <div class="traffic-field">
-                    <div class="tf-head">
-                        <h3 class="tf-title"><img src="images/traffic-field/mark.svg" width="21" height="21" alt="">Traffic Field</h3>
-                        <a class="tf-link" href="https://trafficfield.github.io/">View benchmark <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 14L13 3M3 3H13V13"/></svg></a>
-                    </div>
+                    <h3 class="tf-title">
+                        <img src="images/traffic-field/mark.svg" width="21" height="21" alt="">
+                        <a href="https://trafficfield.github.io/">Traffic Field <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 14L13 3M3 3H13V13"/></svg></a>
+                    </h3>
                     <p>I’m building tools to study how traffic evolves across road networks. The first benchmark asks how accurately we can reconstruct traffic from a few sensors and how much their placement matters.</p>
-                    <div class="tf-maps" title="Athens · pNEUMA · © OpenStreetMap contributors">
+                    <div class="tf-maps" role="group" aria-label="Athens · pNEUMA · © OpenStreetMap contributors">
                         <a href="images/traffic-field/tracks.svg" target="_blank" rel="noopener noreferrer" draggable="false">
                             <img src="images/traffic-field/tracks.svg" width="244" height="342" alt="" decoding="async" draggable="false">Trajectories
                         </a>

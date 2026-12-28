@@ -698,26 +698,19 @@ ol {
     margin-top: 14px;
 }
 
-.tf-head, .tf-title, .tf-link {
+.tf-title {
     display: flex;
     align-items: center;
-    gap: 6px;
-}
-
-.tf-head {
-    justify-content: space-between;
-    flex-wrap: wrap;
-    column-gap: 14px;
-}
-
-.tf-title {
     margin: 0;
     gap: 7px;
 }
 
-.tf-link {
-    font-size: 0.92rem;
-    font-weight: 600;
+.tf-title a:not(:hover) {
+    color: inherit;
+}
+
+.tf-title svg {
+    color: var(--link);
 }
 
 .traffic-field p {
