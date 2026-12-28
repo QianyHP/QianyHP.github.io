@@ -28,7 +28,7 @@
             document.documentElement.dataset.theme = ['dark', 'light'].includes(saved) ? saved : system;
         }
     </script>
-    <link rel="stylesheet" href="style.css?v=theme-6">
+    <link rel="stylesheet" href="style.css?v=theme-7">
     <script defer src="script.js?v=motion-2"></script>
 </head>
 <body>
@@ -79,22 +79,22 @@
                 <p class="text-justify">Hi, I'm Haopeng Deng, a graduate of Guangzhou Maritime University who recently completed summer research at MIT. I'm interested in how local interactions give rise to collective behavior and how a few targeted interventions can steer the system's evolution. My research explores traffic dynamics at both the flow and network scales, particularly in mixed-autonomy settings. I'm actively seeking PhD opportunities for Fall 2027.</p>
             </section>
 
-            <!-- Interests & Skills -->
-            <section class="section-block" id="interests-skills">
-                <h2>Interests & Skills</h2>
-                <div class="image-container">
-                    <div class="image-column">
-                        <div class="wordcloud-frame">
-                            <h3 class="wordcloud-frame__title">Research Interests</h3>
-                            <img src="images/interest_wordcloud.png" alt="Research Interests Word Cloud" class="wordcloud-image" loading="lazy" decoding="async">
-                        </div>
+            <!-- Ongoing Work -->
+            <section class="section-block" id="ongoing-work">
+                <h2>Ongoing Work</h2>
+                <div class="traffic-field">
+                    <div class="tf-head">
+                        <a class="tf-title" href="https://trafficfield.github.io/"><img src="images/traffic-field/mark.svg" width="23" height="23" alt="">Traffic Field</a>
+                        <a class="tf-link" href="https://trafficfield.github.io/">View benchmark <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 14L13 3M3 3H13V13"/></svg></a>
                     </div>
-                    <div class="image-column">
-                        <div class="wordcloud-frame">
-                            <h3 class="wordcloud-frame__title">Core Skills</h3>
-                            <img src="images/skills_wordcloud.png" alt="Skills Word Cloud" class="wordcloud-image" loading="lazy" decoding="async">
-                        </div>
-                    </div>
+                    <p>I’m building tools to study how traffic evolves across road networks. The first benchmark asks how accurately we can reconstruct traffic from a few sensors and how much their placement matters.</p>
+                    <a class="tf-maps" href="https://trafficfield.github.io/?view=map&amp;site=20181101&amp;method=tara&amp;style=random&amp;pct=5&amp;frame=16" title="Athens · pNEUMA · © OpenStreetMap contributors" aria-label="Replay traffic reconstruction in Athens using 5% of stations">
+                        <span><img src="images/traffic-field/tracks.svg" width="244" height="342" alt="" decoding="async">Trajectories</span>
+                        <span><img src="images/traffic-field/reference.svg" width="244" height="342" alt="" decoding="async">Reference</span>
+                        <span><img src="images/traffic-field/observed.svg" width="244" height="342" alt="" decoding="async">Observed (5%)</span>
+                        <span><img src="images/traffic-field/estimated.svg" width="244" height="342" alt="" decoding="async">Reconstructed</span>
+                        <span><img src="images/traffic-field/error.svg" width="244" height="342" alt="" decoding="async">Absolute error</span>
+                    </a>
                 </div>
             </section>
 
@@ -276,7 +276,7 @@
                 </button>
                 <ul class="section-jumper__dropdown" id="section-jumper-list" hidden>
                     <li><a href="#about-me">About</a></li>
-                    <li><a href="#interests-skills">Interests &amp; Skills</a></li>
+                    <li><a href="#ongoing-work">Ongoing Work</a></li>
                     <li><a href="#publications">Publications</a></li>
                     <li><a href="#research-experiences">Research Experience</a></li>
                     <li><a href="#awards-honors">Selected Honors</a></li>
