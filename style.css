@@ -113,7 +113,6 @@
     --leading-tight: 1.25;
     --leading-snug: 1.35;
     --leading-normal: 1.65;
-    --leading-meta: 1.6;
     --tracking-tight: -0.02em;
     --tracking-snug: -0.01em;
     --section-space: clamp(21px, 2.1vw, 27px);
@@ -662,7 +661,6 @@ ol {
 
 .right-column li {
     margin-bottom: 0.8em;
-    line-height: var(--leading-meta);
 }
 
 .experience {
@@ -742,7 +740,6 @@ ol {
 
 .traffic-field p {
     margin: 10px 0;
-    line-height: 1.55;
     text-align: left;
     text-wrap: pretty;
 }
@@ -1336,7 +1333,6 @@ h3 {
 
     #publications li {
         font-size: var(--text-sm);
-        line-height: var(--leading-meta);
     }
 
     .publications-heading .research-author-key {
