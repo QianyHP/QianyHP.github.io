@@ -51,10 +51,12 @@
 
     <main class="research-list" aria-label="Selected research">
         <p class="research-author-key"><span><sup>†</sup> Equal contribution</span> <span><sup>*</sup> Corresponding author</span></p>
-        <article class="container research-card" id="spinflow" aria-labelledby="spinflow-title">
+        <article itemscope itemtype="https://schema.org/ScholarlyArticle" itemid="https://doi.org/10.48550/arXiv.2605.23306" class="container research-card" id="spinflow" aria-labelledby="spinflow-title">
             <header class="research-card-heading">
-                <h2 id="spinflow-title">SpinFlow: A Physics-Informed Spin Field Framework for Traffic Phase Inference and Transition Detection</h2>
-                <p class="research-authors"><strong>Haopeng Deng</strong><sup>†</sup>, Fucheng Zheng<sup>†</sup>, Xinhai Xia<sup>*</sup></p>
+                <h2 itemprop="name" id="spinflow-title">SpinFlow: A Physics-Informed Spin Field Framework for Traffic Phase Inference and Transition Detection</h2>
+                <p class="research-authors"><span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://qianyhp.github.io/#person"><strong itemprop="name">Haopeng Deng</strong></span><sup>†</sup>,
+                    <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Fucheng Zheng</span></span><sup>†</sup>,
+                    <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Xinhai Xia</span></span><sup>*</sup></p>
             </header>
             <figure class="research-figure">
                 <a href="images/research-spinflow-v2.webp" target="_blank" aria-label="Open SpinFlow framework at full size">
@@ -65,15 +67,18 @@
                 <p class="research-description text-justify">How can vehicle trajectories reveal the structure of a traffic transition? With SpinFlow, I draw on Kerner’s three-phase theory and statistical physics to study how free flow, synchronized flow, and wide moving jams coexist and compete across space. A continuous latent spin field and a competitive-equilibrium mapping encode their local mixture. Physics-regularized expectation–maximization jointly infers the field and calibrates fundamental-diagram prototypes from wave-aligned trajectory samples, with soft conservation and smoothness penalties. The Phase Equilibrium Degree measures consistency between inferred and observation-derived mixtures. Across four real-world datasets, flow reconstruction achieves R² values up to 0.940, while disabling the competition penalty increases flow-reconstruction RMSE by 5.7–24.3%. Detected transitions in bottleneck cases align with documented lane-drop and on-ramp features. What interests me is making phase coexistence and its breakdown inferable; using that structure to guide effective interventions remains a further control question.</p>
                 <div class="research-publication">
                     <p class="research-status"><em>IEEE ITSC 2026 · Oral presentation</em></p>
-                    <p class="research-links"><a href="https://arxiv.org/abs/2605.23306" target="_blank" rel="noopener noreferrer">Paper</a> / <a href="https://github.com/QianyHP/spinflow-traffic" target="_blank" rel="noopener noreferrer">Code</a></p>
+                    <p class="research-links"><a itemprop="url" href="https://arxiv.org/abs/2605.23306" target="_blank" rel="noopener noreferrer">Paper</a> /
+                        <span itemprop="subjectOf" itemscope itemtype="https://schema.org/SoftwareSourceCode"><a itemprop="codeRepository" href="https://github.com/QianyHP/spinflow-traffic" target="_blank" rel="noopener noreferrer">Code</a></span></p>
                 </div>
             </div>
         </article>
 
-        <article class="container research-card" id="flat" aria-labelledby="flat-title">
+        <article itemscope itemtype="https://schema.org/ScholarlyArticle" itemid="https://doi.org/10.48550/arXiv.2610.04337" class="container research-card" id="flat" aria-labelledby="flat-title">
             <header class="research-card-heading">
-                <h2 id="flat-title">FLAT: Smoothing the Rugged Landscape for Learnable, Sample-Efficient Traffic Calibration</h2>
-                <p class="research-authors"><strong>Haopeng Deng</strong>, Shuo He<sup>*</sup>, Dayuan Wang</p>
+                <h2 itemprop="name" id="flat-title">FLAT: Smoothing the Rugged Landscape for Learnable, Sample-Efficient Traffic Calibration</h2>
+                <p class="research-authors"><span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://qianyhp.github.io/#person"><strong itemprop="name">Haopeng Deng</strong></span>,
+                    <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Shuo He</span></span><sup>*</sup>,
+                    <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Dayuan Wang</span></span></p>
             </header>
             <figure class="research-figure">
                 <a href="images/research-flat-v1.webp" target="_blank" aria-label="Open FLAT framework at full size">
@@ -84,7 +89,8 @@
                 <p class="research-description text-justify">An expensive simulator makes every evaluation count, but a surrogate can only guide the search if it can learn the objective. I developed FLAT around two coupled choices: how to compare simulated and observed traffic, and where to sample next. An eight-component behavioral fingerprint summarizes speed, acceleration, and stopping behavior, producing a smoother calibration landscape. Uncertainty-aware sequential sampling allocates the remaining runs. Across six real-world scenes under a matched 100-run budget, FLAT-GP achieved the lowest scene-averaged behavioral error. Replacing the fingerprint objective with a speed-series objective raised mean behavioral error by 80.6% with FLAT-RF; replacing sequential acquisition with pure space-filling sampling raised it by 21.7% with FLAT-GP. Switching among Gaussian-process, random-forest, and neural-network surrogates changed the overall mean by at most 4.2%. These ablations highlight objective design and simulation allocation as complementary routes to sample-efficient calibration.</p>
                 <div class="research-publication">
                     <p class="research-status"><em>Submitted to IEEE IV 2027</em></p>
-                    <p class="research-links"><a href="https://arxiv.org/abs/2610.04337" target="_blank" rel="noopener noreferrer">Paper</a> / <a href="https://github.com/QianyHP/FLAT-calibration" target="_blank" rel="noopener noreferrer">Code</a></p>
+                    <p class="research-links"><a itemprop="url" href="https://arxiv.org/abs/2610.04337" target="_blank" rel="noopener noreferrer">Paper</a> /
+                        <span itemprop="subjectOf" itemscope itemtype="https://schema.org/SoftwareSourceCode"><a itemprop="codeRepository" href="https://github.com/QianyHP/FLAT-calibration" target="_blank" rel="noopener noreferrer">Code</a></span></p>
                 </div>
             </div>
         </article>
