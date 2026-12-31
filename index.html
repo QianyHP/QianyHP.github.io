@@ -28,8 +28,9 @@
             document.documentElement.dataset.theme = ['dark', 'light'].includes(saved) ? saved : system;
         }
     </script>
-    <link rel="stylesheet" href="style.css?v=theme-10">
-    <script defer src="script.js?v=motion-2"></script>
+    <link rel="preload" href="assets/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css?v=theme-11">
+    <script defer src="script.js?v=motion-3"></script>
 </head>
 <body>
 
@@ -52,7 +53,7 @@
     </header>
 
     <div class="container">
-        <aside class="left-column">
+        <aside class="left-column home-profile">
             <div class="profile-details">
                 <div class="profile-section">
                     <img src="images/profile2.jpg" alt="Haopeng Deng" width="140" height="140" fetchpriority="high" class="profile-photo">
@@ -87,7 +88,7 @@
                         <h3 class="tf-title"><img src="images/traffic-field/mark.svg" width="21" height="21" alt="">Traffic Field</h3>
                         <a class="tf-link" href="https://trafficfield.github.io/">View project <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 14L13 3M3 3H13V13"/></svg></a>
                     </div>
-                    <p>I’m building tools to study how traffic evolves across road networks. The first benchmark asks how accurately we can reconstruct traffic from a few sensors and how much their placement matters.</p>
+                    <p>I’m building tools to study how traffic evolves across scales, from a single road to an entire region. The first benchmark explores how sensor coverage and placement affect reconstruction accuracy.</p>
                     <div class="tf-maps" role="group" aria-label="Athens · pNEUMA · © OpenStreetMap contributors">
                         <a href="images/traffic-field/tracks.svg" target="_blank" rel="noopener noreferrer" draggable="false">
                             <img src="images/traffic-field/tracks.svg" width="244" height="342" alt="" decoding="async" draggable="false">Trajectories
@@ -119,22 +120,22 @@
                     <li>
                         <strong>Deng, H.</strong>, He, S.<sup>*</sup>, &amp; Wang, D. (2026).
                         FLAT: Smoothing the Rugged Landscape for Learnable, Sample-Efficient Traffic Calibration.
-                        Submitted to <em>The 38th IEEE Intelligent Vehicles Symposium (IV)</em>.&nbsp;<a href="https://doi.org/10.48550/arXiv.2610.04337" target="_blank" rel="noopener noreferrer">[arXiv]</a>
+                        Submitted to <em>The 38th IEEE Intelligent Vehicles Symposium (IV)</em>.&nbsp;<a href="https://doi.org/10.48550/arXiv.2610.04337" target="_blank" rel="noopener noreferrer">[arXiv]</a> <a href="https://github.com/QianyHP/FLAT-calibration" target="_blank" rel="noopener noreferrer">[Code]</a> <a href="research.html#flat">[Overview]</a>
                     </li>
                     <li>
                         <strong>Deng, H.</strong><sup>†</sup>, Zheng, F.<sup>†</sup>, &amp; Xia, X.<sup>*</sup> (2026).
                         SpinFlow: A Physics-Informed Spin Field Framework for Traffic Phase Inference and Transition Detection.
-                        <em>The 29th IEEE International Conference on Intelligent Transportation Systems (ITSC)</em>. <strong>(Oral Presenter)</strong>.&nbsp;<a href="https://doi.org/10.48550/arXiv.2605.23306" target="_blank" rel="noopener noreferrer">[arXiv]</a>
+                        <em>The 29th IEEE International Conference on Intelligent Transportation Systems (ITSC)</em>. <strong>(Oral Presenter)</strong>.&nbsp;<a href="https://doi.org/10.48550/arXiv.2605.23306" target="_blank" rel="noopener noreferrer">[arXiv]</a> <a href="https://github.com/QianyHP/spinflow-traffic" target="_blank" rel="noopener noreferrer">[Code]</a> <a href="research.html#spinflow">[Overview]</a>
                     </li>
                     <li>
                         <strong>Deng, H.</strong>, Zheng, F., Ma, K., et al. (2025).
                         Adaptive Truncated Schatten Norm for Traffic Data Imputation with Complex Missing Patterns.
-                        <em>The 25th COTA International Conference of Transportation Professionals (CICTP)</em>. <strong>(Best Poster Award)</strong>.&nbsp;<a href="https://doi.org/10.1061/9780784486269.009" target="_blank" rel="noopener noreferrer">[DOI]</a>
+                        <em>The 25th COTA International Conference of Transportation Professionals (CICTP)</em>. <strong>(Best Poster Award)</strong>.&nbsp;<a href="https://doi.org/10.1061/9780784486269.009" target="_blank" rel="noopener noreferrer">[DOI]</a> <a href="https://github.com/QianyHP/ATSN-4-Tensor-Completion" target="_blank" rel="noopener noreferrer">[Code]</a>
                     </li>
                     <li>
                         Xia, X., <strong>Deng, H.</strong><sup>*</sup>, Ye, Y. (2026).
                         Fundamental Diagram Modeling and Simulation of Mixed Traffic Flow Considering Functional Degradation.
-                        <em>The 26th CICTP</em>.&nbsp;<a href="https://doi.org/10.1061/9780784486948.031" target="_blank" rel="noopener noreferrer">[DOI]</a>
+                        <em>The 26th CICTP</em>.&nbsp;<a href="https://doi.org/10.1061/9780784486948.031" target="_blank" rel="noopener noreferrer">[DOI]</a> <a href="https://github.com/Jaye061010/Mixed-Flow-FD" target="_blank" rel="noopener noreferrer">[Code]</a>
                     </li>
                 </ol>
 
@@ -169,8 +170,8 @@
                 <h2>Research Experience</h2>
 
                 <div class="experience" id="mit-summer-research">
-                    <h3>MIT–UF–NEU Joint Summer Research Camp</h3>
-                    <p class="meta-line"><em>Inference-Time Behavior Shaping of Autoregressive Driving Priors for Mixed Traffic Control</em> <span class="meta-date">05/2026–10/2026</span></p>
+                    <h3>Inference-Time Behavior Shaping of Autoregressive Driving Priors for Mixed Traffic Control</h3>
+                    <p class="meta-line"><em>MIT–UF–NEU Joint Summer Research Camp</em> <span class="meta-date">05/2026–10/2026</span></p>
                     <p class="text-justify">I worked with Ryan Hardesty Lewis in Prof. Cathy Wu's lab on inference-time behavior shaping for pretrained autoregressive driving models. I developed a framework that repeatedly selects the model's native short-horizon actions to steer a CAV and built a closed-loop platform integrating SMART/CAT-K, MetaDrive, and reactive IDM/MOBIL traffic. Using matched counterfactual rollouts and execution audits, I established repeatable CAV control across four traffic setups. I also traced traffic responses across six geometry–seed cases, linking the CAV's motion to neighboring vehicles' observations, applied controls, and speeds.</p>
                     <div class="project-images-scroll-container">
                         <a href="images/mit-research-overview-v2.webp" target="_blank" rel="noopener noreferrer" draggable="false">
@@ -189,8 +190,8 @@
                 </div>
 
                 <div class="experience">
-                    <h3>Guangdong Provincial Special Fund for Science and Technology Innovation Strategy</h3>
-                    <p class="meta-line"><em>Cooperative Game-Based Network Traffic Assignment for Urban Transportation Efficiency</em> <span class="meta-date">02/2024–06/2026</span></p>
+                    <h3>Cooperative Game-Based Network Traffic Assignment for Urban Transportation Efficiency</h3>
+                    <p class="meta-line"><em>Guangdong Provincial Special Fund for Science and Technology Innovation Strategy</em> <span class="meta-date">02/2024–06/2026</span></p>
                     <p class="text-justify">
                         I led a project on cooperative traffic assignment, investigating the user equilibrium–system optimum continuum in mixed traffic. I introduced a two-dimensional framework based on automation and connectivity levels to characterize vehicle heterogeneity beyond CAV penetration alone. I formulated a two-class variational-inequality model separating cooperative vehicle share from cooperation level and explored adaptive mirror–projection methods for equilibrium computation. Simulations on a shared-bottleneck network showed that cooperation could reduce total travel time while increasing it for some origin–destination pairs. I also authored a systematic review of dynamic traffic assignment in mixed traffic, synthesizing over 120 sources on equilibrium evolution, solution algorithms, and research trends. I coordinated team tasks and mentored junior researchers.
                     </p>
@@ -208,8 +209,8 @@
                 </div>
 
                 <div class="experience">
-                    <h3>Guangdong Provincial College Student Innovation and Entrepreneurship Training Program</h3>
-                    <p class="meta-line"><em>Recognition of Urban Traffic Equilibrium States under Air–Ground Collaborative Monitoring</em> <span class="meta-date">11/2024–02/2026</span></p>
+                    <h3>Recognition of Urban Traffic Equilibrium States under Air–Ground Collaborative Monitoring</h3>
+                    <p class="meta-line"><em>Guangdong Provincial College Student Innovation and Entrepreneurship Training Program</em> <span class="meta-date">11/2024–02/2026</span></p>
                     <p class="text-justify">
                         As a core member, I contributed to developing an intelligent system for recognizing urban traffic equilibrium states, integrating data from roadside sensors, UAVs, and probe vehicles. My team aimed to construct high-dimensional traffic flow tensors and explore data loss structures—including element-wise, fiber-wise, and mixed loss—to improve data recovery algorithms. I developed an adaptive truncated Schatten norm-based model (LRTC-ATSN) for recovering traffic data with complex missing patterns, improving MAPE by 10.6% and RMSE by 6.1%. I also proposed SpinFlow, a physics-informed model driven by a latent spin field to capture competitive equilibrium among traffic phases, combined with an Expectation-Maximization algorithm to infer synchronized flow emergence from aerial trajectory data.
                     </p>
@@ -230,8 +231,8 @@
                 </div>
 
                 <div class="experience">
-                    <h3>High-Quality Development Project for Hundred Counties, Thousand Towns, Myriad Villages</h3>
-                    <p class="meta-line"><em>Investigation and Research on Traffic Safety and Planning in Kaiping City</em> <span class="meta-date">07/2024</span></p>
+                    <h3>Investigation and Research on Traffic Safety and Planning in Kaiping City</h3>
+                    <p class="meta-line"><em>High-Quality Development Project for Hundred Counties, Thousand Towns, Myriad Villages</em> <span class="meta-date">07/2024</span></p>
                     <p class="text-justify">
                         I led a team investigating traffic safety and planning in Kaiping City, working with the Kaiping Municipal Transportation Bureau to analyze accident and violation data and identify crash hotspots and hazard types. My team conducted on-site surveys, interviews, and drone photography to gather data on traffic flow, vehicle management, pedestrian movement, and infrastructure. I applied SPSS and LLM tools to analyze the survey and interview data, identifying recurring issues and proposing solutions that were later adopted by the Municipal Transportation Bureau. I also authored two papers from this project: one using Structural Equation Modeling to examine the relationship between traffic safety behavior and attitudes, and another assessing Kaiping's traffic governance through Grey Relational Analysis and Fuzzy Evaluation.
                     </p>

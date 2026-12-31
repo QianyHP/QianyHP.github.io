@@ -117,7 +117,7 @@
     --tracking-tight: -0.02em;
     --tracking-snug: -0.01em;
     --section-space: clamp(21px, 2.1vw, 27px);
-    --fade: 350ms ease;
+    --fade: 380ms ease;
     --draw: 280ms cubic-bezier(0.25, 0.8, 0.35, 1);
     --feedback: 160ms ease-out;
 }
@@ -482,8 +482,12 @@ ol {
     transition: background-color var(--feedback), color var(--fade);
 }
 
-.contact-info li:not(.contact-location):is(:hover, :focus-within) {
+.contact-info li:is(:hover, :focus-within) {
     background-color: var(--bg-callout);
+}
+
+.contact-info .contact-location {
+    transition: background-color var(--feedback), color var(--feedback);
 }
 
 .contact-info li a {
@@ -496,6 +500,8 @@ ol {
     padding: 4px 8px;
 }
 
+.contact-info .contact-location:hover,
+.contact-info .contact-location:hover i,
 .contact-info li a:is(:hover, :focus-visible),
 .contact-info li a:is(:hover, :focus-visible) i {
     color: var(--link-hover);
@@ -616,9 +622,11 @@ ol {
     transition: color var(--fade);
 }
 
-#publications li {
-    text-align: justify;
-    text-align-last: start;
+@media (width > 768px) {
+    #publications li {
+        text-align: justify;
+        text-align-last: start;
+    }
 }
 
 #publications sup,
@@ -666,6 +674,18 @@ ol {
 .experience h3,
 .project-item h3 {
     margin-bottom: 4px;
+}
+
+#research-experiences .experience h3 {
+    font-size: 1.22rem;
+    font-weight: 600;
+    text-wrap: balance;
+    line-height: 1.25;
+}
+#research-experiences .meta-line em {
+    font-style: normal;
+    font-size: .93rem;
+    color: var(--text-secondary);
 }
 
 .experience + .experience h3 {
@@ -725,6 +745,10 @@ ol {
     line-height: 1.55;
     text-align: left;
     text-wrap: pretty;
+}
+
+@media (min-width: 769px) {
+    .traffic-field p { text-align: justify }
 }
 
 .tf-maps {
@@ -802,12 +826,24 @@ h3 {
     scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 }
 
+/* Let the cut edge recede, but keep keyboard focus rings unobscured. */
+.project-images-scroll-container.has-left { --left-edge: 21px }
+.project-images-scroll-container.has-right { --right-edge: 21px }
+@media (forced-colors: none) {
+    .project-images-scroll-container:not(:has(:focus-visible)) {
+        mask-image: linear-gradient(to right, rgb(0 0 0 / 45%), black var(--left-edge, 0px),
+            black calc(100% - var(--right-edge, 0px)), rgb(0 0 0 / 45%));
+    }
+}
+
 .project-images-scroll-container:active,
 .project-images-scroll-container.is-dragging {
     cursor: grabbing;
     scroll-snap-type: none;
     scroll-behavior: auto;
 }
+
+.project-images-scroll-container.is-dragging a { cursor: grabbing }
 
 .project-images-scroll-container::-webkit-scrollbar {
     height: 6px;
@@ -848,14 +884,18 @@ h3 {
     background: var(--media-bg);
     padding: 6px;
     border: 1px solid var(--media-border);
-    box-shadow: 0 4px 16px var(--shadow-md);
+    box-shadow: 0 3px 9px -4px var(--shadow-md);
     transition: box-shadow var(--feedback), border-color var(--feedback);
 }
 
-.project-images-scroll-container:not(.is-dragging) a:is(:hover, :focus-visible) img,
 .research-figure a:is(:hover, :focus-visible) {
     border-color: var(--accent-border);
     box-shadow: 0 6px 22px var(--shadow-md);
+}
+
+.project-images-scroll-container:not(.is-dragging) a:is(:hover, :focus-visible) img {
+    border-color: var(--accent-border);
+    box-shadow: 0 5px 12px -4px var(--shadow-md);
 }
 
 .section-jumper {
@@ -1173,38 +1213,37 @@ h3 {
         background: transparent;
     }
 
-    .profile-section {
-        display: flex;
-        flex-direction: column;
+    .home-profile .profile-section {
+        display: grid;
+        grid-template-columns: clamp(66px, 20vw, 84px) minmax(0, 1fr);
         align-items: center;
-        justify-content: center;
-        gap: 10px;
-        margin-bottom: 14px;
-        text-align: center;
+        gap: 3px clamp(16px, 50vw - 164px, 22px);
+        max-width: 365px;
+        margin: 0 auto 12px;
+        text-align: left;
     }
 
-    .left-column h2 {
-        display: block;
-        font-family: var(--font-display);
+    .home-profile .profile-section h2 {
+        align-self: end;
         font-size: clamp(1.45rem, 5.2vw, 1.8125rem);
-        font-weight: var(--font-display-weight);
         margin: 0;
-        text-align: center;
-        letter-spacing: var(--tracking-tight);
     }
 
-    .profile-tagline {
+    .home-profile .profile-tagline {
+        align-self: start;
         margin: 0;
         font-size: var(--text-xs);
-        text-align: center;
-        letter-spacing: 0.025em;
+        line-height: 1.3;
+        letter-spacing: 0;
+        text-wrap: pretty;
     }
 
-    .profile-photo {
-        width: 108px;
-        height: 108px;
+    .home-profile .profile-photo {
+        grid-row: 1 / 3;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1;
         margin-bottom: 0;
-        flex-shrink: 0;
     }
 
     .contact-info {
@@ -1222,6 +1261,8 @@ h3 {
         align-items: center;
         width: 100%;
         gap: 0;
+        max-width: 365px;
+        margin-inline: auto;
         margin-top: 0;
     }
 
@@ -1244,15 +1285,10 @@ h3 {
         width: 44px;
         height: 44px;
         border-radius: 11px;
-        border: 1px solid var(--border);
-        background: var(--bg-sidebar);
+        border: 1px solid transparent;
+        background: transparent;
         justify-content: center;
-        transition: color var(--feedback), border-color var(--feedback), background-color var(--feedback);
-    }
-
-    .contact-info li:not(.contact-location) a:active {
-        border-color: var(--accent-border);
-        background: var(--bg-callout);
+        transition: color var(--feedback);
     }
 
     .contact-info li:not(.contact-location) a i {
@@ -1301,7 +1337,6 @@ h3 {
     #publications li {
         font-size: var(--text-sm);
         line-height: var(--leading-meta);
-        text-wrap: wrap;
     }
 
     .publications-heading .research-author-key {
@@ -1314,12 +1349,8 @@ h3 {
     }
 
     .right-column h3 {
-        font-size: clamp(1.02rem, 4.2vw, var(--text-lg));
-        line-height: var(--leading-snug);
-    }
-
-    .right-column h3 {
         font-size: clamp(1.02rem, 4.2vw, 1.125rem);
+        line-height: var(--leading-snug);
     }
 
     .project-images-scroll-container img {
@@ -1460,7 +1491,7 @@ h3 {
 
 @media (prefers-reduced-motion: reduce) {
     :root {
-        --fade: 300ms ease;
+        --fade: 330ms ease;
         --draw: 220ms ease-out;
         --feedback: 140ms ease-out;
     }
@@ -1469,4 +1500,46 @@ h3 {
     .project-images-scroll-container {
         scroll-behavior: auto;
     }
+}
+
+.experience-toggle {
+    white-space: nowrap;
+    margin-inline-start: .45em;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--link);
+    font: inherit;
+    font-size: .92em;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline transparent;
+    text-underline-offset: .16em;
+    transition: color var(--feedback), text-decoration-color var(--feedback);
+}
+.experience-toggle:is(:hover, :focus-visible, :active) {
+    color: var(--link-hover);
+    text-decoration-color: currentColor;
+}
+
+.experience .experience-collapsed { position: relative }
+.experience-collapsed > span {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    text-align: inherit;
+    overflow: hidden;
+}
+/* Reserve the button footprint only alongside the second line. */
+.experience-collapsed > span::before {
+    content: "";
+    float: right;
+    width: var(--read-width, 5em);
+    height: 2lh;
+    shape-outside: inset(calc(1lh + 1px) 0 0);
+}
+.experience-collapsed > .experience-toggle {
+    position: absolute;
+    right: 0;
+    bottom: 0;
 }
